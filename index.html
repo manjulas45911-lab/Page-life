@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You Mamaa ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff6fa5,#ffb6c1,#ffd1dc);
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+button{
+    padding:18px 45px;
+    font-size:24px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:white;
+    color:#ff1493;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(255,255,255,.8);
+    transition:.4s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff1493;
+    color:white;
+}
+
+h1{
+    margin-top:25px;
+    font-size:42px;
+    color:white;
+    text-shadow:0 0 15px red,0 0 30px hotpink;
+    display:none;
+    animation:glow 1.5s infinite alternate;
+}
+
+#emoji{
+    font-size:70px;
+    margin-top:20px;
+    display:none;
+    animation:pop .5s;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(0);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white,0 0 20px hotpink;
+    }
+    to{
+        text-shadow:0 0 30px red,0 0 60px deeppink;
+    }
+}
+
+.heart{
+    position:absolute;
+    top:-50px;
+    color:red;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <button onclick="showLove()">
+        💖 Click Me 💖
+    </button>
+
+    <h1 id="msg"></h1>
+
+    <div id="emoji"></div>
+
+</div>
+
+<script>
+
+const messages = [
+" I Love You Mamaa",
+" You Are My Everything Mamaa",
+" Keep Smiling Mamaa ",
+" naa ungala bhathirama pathukuren mamaa",
+" You are my life Mamaa ",
+" You Are My World Mamaa ",
+" You Are My king Mamaa ",
+" I Am Lucky To Have You Mamaa ",
+" stay Happy Always Mamaa",
+" I am Always Be With You Mamaa ",
+" 💙🖤 "
+];
+
+const emojis = [
+"❤️",
+"🥰",
+"😊",
+"🫂",
+"💖",
+"🌹",
+"😍",
+"💕",
+"✨",
+"💐",
+"Infinity"
+];
+
+let index = 0;
+let rainStarted = false;
+
+function showLove(){
+
+    document.getElementById("msg").style.display="block";
+    document.getElementById("emoji").style.display="block";
+
+    document.getElementById("msg").innerHTML=messages[index];
+    document.getElementById("emoji").innerHTML=emojis[index];
+
+    const emoji=document.getElementById("emoji");
+
+    emoji.style.animation="none";
+    void emoji.offsetWidth;
+    emoji.style.animation="pop .5s";
+
+    if(!rainStarted){
+        createHeartRain();
+        rainStarted=true;
+    }
+
+    index++;
+
+    if(index>=messages.length){
+        index=0;
+    }
+
+}
+
+function createHeartRain(){
+
+    setInterval(()=>{
+
+        const heart=document.createElement("div");
+
+        heart.className="heart";
+        heart.innerHTML="❤️";
+
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*30+20)+"px";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },5000);
+
+    },200);
+
+}
+
+</script>
+
+</body>
+</html
